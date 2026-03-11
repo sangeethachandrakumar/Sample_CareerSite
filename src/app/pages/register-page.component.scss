@@ -1,0 +1,19 @@
+.auth-page {
+  padding: 2rem 0 4rem;
+
+  &__container {
+    max-width: 46rem;
+  }
+
+  &__header {
+    margin-bottom: 1.5rem;
+  }
+
+  &__form {
+    background: #ffffff;
+    border: 1px solid #dfe1e2;
+    border-radius: 0.25rem;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgb(27 40 58 / 8%);
+  }
+}

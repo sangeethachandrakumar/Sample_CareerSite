@@ -1,0 +1,42 @@
+:host {
+	display: block;
+}
+
+.site-header {
+	background: #112f4e;
+	border-bottom: 4px solid #fdb81e;
+	color: #ffffff;
+	padding: 1rem 0;
+
+	&__brand {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	&__title,
+	&__subtitle {
+		color: inherit;
+		margin: 0;
+	}
+
+	&__title {
+		font-weight: 700;
+	}
+}
+
+.site-nav {
+	display: flex;
+	gap: 1rem;
+
+	&__link {
+		color: #ffffff;
+		font-weight: 600;
+		text-decoration: none;
+	}
+}
+
+.is-active {
+	text-decoration: underline;
+	text-underline-offset: 0.2rem;
+}

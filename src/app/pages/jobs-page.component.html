@@ -1,0 +1,90 @@
+<main id="main-content" class="jobs-page" role="main">
+  <section class="grid-container" aria-labelledby="jobs-title">
+    <header class="jobs-page__header">
+      <p class="usa-tag">Open Positions</p>
+      <h1 id="jobs-title" class="usa-heading">Find your next public service role</h1>
+      <p>Filter by job type and keyword to find open roles that match your experience.</p>
+    </header>
+
+    <form class="usa-form jobs-page__filters" role="search" aria-label="Job filters" (submit)="$event.preventDefault()">
+      <div class="grid-row grid-gap">
+        <div class="tablet:grid-col-8">
+          <label class="usa-label" for="job-search">Search by title, office, or location</label>
+          <input
+            id="job-search"
+            class="usa-input"
+            type="search"
+            [ngModel]="searchTerm()"
+            (ngModelChange)="updateSearch($event)"
+            name="jobSearch"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="tablet:grid-col-4">
+          <label class="usa-label" for="job-type">Job type</label>
+          <select
+            id="job-type"
+            class="usa-select"
+            [ngModel]="selectedType()"
+            (ngModelChange)="updateType($event)"
+            name="jobType"
+          >
+            <option value="All">All roles</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Contract">Contract</option>
+          </select>
+        </div>
+      </div>
+    </form>
+
+    <p class="jobs-page__results" aria-live="polite">
+      {{ filteredJobs().length }} role(s) found
+    </p>
+
+    <ul class="usa-card-group" *ngIf="filteredJobs().length; else emptyState">
+      <li class="usa-card tablet:grid-col-6" *ngFor="let job of filteredJobs()">
+        <article class="usa-card__container" [attr.aria-labelledby]="'job-title-' + job.id">
+          <header class="usa-card__header">
+            <h2 id="job-title-{{ job.id }}" class="usa-card__heading">{{ job.title }}</h2>
+            <p class="jobs-page__meta">{{ job.office }}</p>
+          </header>
+          <div class="usa-card__body">
+            <p>{{ job.summary }}</p>
+            <dl class="jobs-page__details">
+              <div>
+                <dt>Location</dt>
+                <dd>{{ job.location }}</dd>
+              </div>
+              <div>
+                <dt>Type</dt>
+                <dd>{{ job.type }}</dd>
+              </div>
+              <div>
+                <dt>Salary</dt>
+                <dd>{{ job.salary }}</dd>
+              </div>
+              <div>
+                <dt>Closes</dt>
+                <dd>{{ job.closeDate }}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="usa-card__footer">
+            <a class="usa-button" routerLink="/register" [attr.aria-label]="'Apply for ' + job.title">Apply now</a>
+          </div>
+        </article>
+      </li>
+    </ul>
+
+    <ng-template #emptyState>
+      <section class="usa-alert usa-alert--info" aria-live="polite">
+        <div class="usa-alert__body">
+          <h2 class="usa-alert__heading">No roles match your filters</h2>
+          <p class="usa-alert__text">Try a broader keyword or choose “All roles.”</p>
+        </div>
+      </section>
+    </ng-template>
+  </section>
+</main>

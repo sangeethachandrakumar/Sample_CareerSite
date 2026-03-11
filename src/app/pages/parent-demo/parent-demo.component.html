@@ -1,0 +1,22 @@
+<main id="main-content" class="parent-demo" role="main">
+  <section class="grid-container" aria-labelledby="parent-demo-title">
+    <header class="parent-demo__header">
+      <p class="usa-tag">Component Communication</p>
+      <h1 id="parent-demo-title" class="usa-heading">Parent and child component demo</h1>
+      <p>
+        The parent provides candidate data to the child using inputs, and the child emits an event back to the parent.
+      </p>
+    </header>
+
+    <section class="parent-demo__panel" aria-label="Parent controls">
+      <button class="usa-button" type="button" (click)="addApplication()">Add application</button>
+      <p class="parent-demo__status" aria-live="polite">{{ statusMessage() }}</p>
+    </section>
+
+    <app-candidate-summary-child
+      [candidateName]="candidateName()"
+      [applicationsCount]="applicationsCount()"
+      (requestReview)="onReviewRequested($event)"
+    ></app-candidate-summary-child>
+  </section>
+</main>

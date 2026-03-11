@@ -1,0 +1,21 @@
+.parent-demo {
+  padding: 2rem 0 4rem;
+
+  &__header {
+    max-width: 45rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__panel {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  &__status {
+    margin: 0;
+    font-weight: 600;
+  }
+}

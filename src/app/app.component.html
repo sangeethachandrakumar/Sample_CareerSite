@@ -1,0 +1,19 @@
+<a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+<header class="site-header" role="banner">
+  <div class="usa-nav-container grid-container">
+    <div class="site-header__brand">
+      <p class="site-header__title">{{ title }}</p>
+      <p class="site-header__subtitle">Public Service Hiring Portal</p>
+    </div>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/jobs" routerLinkActive="is-active">Jobs</a>
+      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/parent-child" routerLinkActive="is-active">Parent/Child</a>
+      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/login" routerLinkActive="is-active">Sign in</a>
+      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/register" routerLinkActive="is-active">Register</a>
+    </nav>
+  </div>
+</header>
+
+<router-outlet></router-outlet>

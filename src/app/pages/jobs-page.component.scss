@@ -1,0 +1,39 @@
+.jobs-page {
+  padding: 2rem 0 4rem;
+
+  &__header {
+    margin-bottom: 1.5rem;
+    max-width: 50rem;
+  }
+
+  &__filters {
+    background: #ffffff;
+    border: 1px solid #dfe1e2;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &__results {
+    font-weight: 600;
+    margin: 0.5rem 0 1.25rem;
+  }
+
+  &__meta {
+    margin-top: 0.5rem;
+    color: #3d4551;
+  }
+
+  &__details {
+    display: grid;
+    gap: 0.5rem;
+
+    dt {
+      font-weight: 700;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+}
