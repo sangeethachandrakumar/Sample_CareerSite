@@ -8,7 +8,7 @@
 
     <form class="usa-form jobs-page__filters" role="search" aria-label="Job filters" (submit)="$event.preventDefault()">
       <div class="grid-row grid-gap">
-        <div class="tablet:grid-col-8">
+        <div class="tablet:grid-col-12 desktop:grid-col-8">
           <label class="usa-label" for="job-search">Search by title, office, or location</label>
           <input
             id="job-search"
@@ -21,7 +21,7 @@
           />
         </div>
 
-        <div class="tablet:grid-col-4">
+        <div class="tablet:grid-col-12 desktop:grid-col-4">
           <label class="usa-label" for="job-type">Job type</label>
           <select
             id="job-type"
