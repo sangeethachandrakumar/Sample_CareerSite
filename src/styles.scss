@@ -7,3 +7,99 @@ body {
 body {
 	background: linear-gradient(180deg, #f0f5fb 0%, #ffffff 35%);
 }
+
+/*
+ * WCAG 2.2 AAA overrides for USWDS defaults.
+ * This file loads after uswds.min.css (see angular.json), so equal-specificity rules here win.
+ *
+ * 1.4.6 Contrast (Enhanced): normal text needs 7:1. Ratios below are against #ffffff.
+ */
+$aaa-primary: #1a4480; // 9.62:1 (USWDS default #005ea2 is 6.72:1)
+$aaa-primary-dark: #162e51; // 13.60:1
+$aaa-muted: #3d4551; // 9.68:1 (USWDS hint #71767a is 4.59:1)
+$aaa-error: #8b0a03; // 9.80:1 (USWDS error #b50909 is 6.98:1)
+
+// 2.5.5 Target Size (Enhanced): 44 x 44 CSS px. Uses rem so it scales with user font size.
+$aaa-target: 2.75rem;
+
+.usa-button {
+	background-color: $aaa-primary;
+	min-height: $aaa-target;
+
+	&:hover,
+	&:active {
+		background-color: $aaa-primary-dark;
+	}
+}
+
+.usa-button--outline {
+	background-color: transparent;
+	box-shadow: inset 0 0 0 2px $aaa-primary;
+	color: $aaa-primary;
+
+	&:hover,
+	&:active {
+		background-color: transparent;
+		box-shadow: inset 0 0 0 2px $aaa-primary-dark;
+		color: $aaa-primary-dark;
+	}
+}
+
+.usa-link,
+.usa-skipnav,
+.usa-error-summary a {
+	color: $aaa-primary;
+
+	&:hover {
+		color: $aaa-primary-dark;
+	}
+}
+
+.usa-skipnav {
+	padding: 0.75rem 1rem;
+}
+
+// Error summary links are a list, not inline text, so they need the full 44px target.
+.usa-error-summary li a {
+	display: inline-block;
+	padding-top: 0.625rem;
+	padding-bottom: 0.625rem;
+}
+
+.usa-tag {
+	background-color: $aaa-muted;
+}
+
+.usa-hint {
+	color: $aaa-muted;
+}
+
+.usa-error-message,
+.usa-hint--required {
+	color: $aaa-error;
+}
+
+.usa-input,
+.usa-select {
+	height: $aaa-target;
+}
+
+// The visible checkbox is a ::before on the label, so the label is the click target.
+.usa-checkbox__label {
+	box-sizing: border-box;
+	min-height: $aaa-target;
+	padding-top: 0.625rem;
+	padding-bottom: 0.625rem;
+}
+
+// 1.4.8 Visual Presentation: keep prose lines under 80 characters.
+main p,
+main li {
+	max-width: 65ch;
+}
+
+// <main> receives programmatic focus (skip link, route changes); it is not a control, so a ring
+// around the whole page is noise. Error summaries keep their ring so sighted users see the jump.
+main[tabindex='-1']:focus {
+	outline: none;
+}

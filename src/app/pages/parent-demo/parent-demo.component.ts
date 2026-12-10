@@ -16,6 +16,8 @@ export class ParentDemoComponent {
 
   protected addApplication(): void {
     this.applicationsCount.update((count) => count + 1);
+    // 4.1.3 Status Messages: the count lives in the child card, which is not a live region.
+    this.statusMessage.set(`Application added. ${this.applicationsCount()} applications submitted.`);
   }
 
   protected onReviewRequested(candidateName: string): void {

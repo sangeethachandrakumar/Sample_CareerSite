@@ -1,4 +1,8 @@
-<a class="usa-skipnav" href="#main-content">Skip to main content</a>
+<!--
+  The click handler is required: with <base href="/">, a bare "#main-content" resolves to
+  "/#main-content" and the browser would reload the app instead of jumping within the page.
+-->
+<a class="usa-skipnav" href="#main-content" (click)="skipToMain($event)">Skip to main content</a>
 
 <header class="site-header" role="banner">
   <div class="usa-nav-container grid-container">
@@ -8,10 +12,10 @@
     </div>
 
     <nav class="site-nav" aria-label="Primary">
-      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/jobs" routerLinkActive="is-active">Jobs</a>
-      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/parent-child" routerLinkActive="is-active">Parent/Child</a>
-      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/login" routerLinkActive="is-active">Sign in</a>
-      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/register" routerLinkActive="is-active">Register</a>
+      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/jobs" routerLinkActive="is-active" ariaCurrentWhenActive="page">Jobs</a>
+      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/parent-child" routerLinkActive="is-active" ariaCurrentWhenActive="page">Parent/Child</a>
+      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/login" routerLinkActive="is-active" ariaCurrentWhenActive="page">Sign in</a>
+      <a class="usa-button usa-button--unstyled site-nav__link" routerLink="/register" routerLinkActive="is-active" ariaCurrentWhenActive="page">Register</a>
     </nav>
   </div>
 </header>

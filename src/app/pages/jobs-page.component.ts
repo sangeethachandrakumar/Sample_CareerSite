@@ -31,7 +31,7 @@ export class JobsPageComponent {
     {
       id: 'HR-001',
       title: 'Human Resources Specialist',
-      location: 'Washington, DC',
+      location: 'Washington, District of Columbia',
       office: 'Office of Talent & Workforce',
       type: 'Full-time',
       salary: '$82,764 - $107,590',
@@ -41,7 +41,7 @@ export class JobsPageComponent {
     {
       id: 'ENG-014',
       title: 'Software Engineer',
-      location: 'Remote (U.S.)',
+      location: 'Remote (United States)',
       office: 'Digital Services Division',
       type: 'Full-time',
       salary: '$109,732 - $142,650',
@@ -51,7 +51,7 @@ export class JobsPageComponent {
     {
       id: 'ANL-022',
       title: 'Program Data Analyst',
-      location: 'Atlanta, GA',
+      location: 'Atlanta, Georgia',
       office: 'Performance and Strategy Office',
       type: 'Contract',
       salary: '$58/hr - $72/hr',
@@ -61,7 +61,7 @@ export class JobsPageComponent {
     {
       id: 'CX-007',
       title: 'Customer Experience Researcher',
-      location: 'Austin, TX',
+      location: 'Austin, Texas',
       office: 'Service Design Lab',
       type: 'Part-time',
       salary: '$48,500 - $63,000',

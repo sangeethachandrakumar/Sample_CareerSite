@@ -1,6 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+
+interface FieldIssue {
+  fieldId: string;
+  message: string;
+}
 
 @Component({
   selector: 'app-login-page',
@@ -10,30 +15,27 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
   styleUrl: './login-page.component.scss'
 })
 export class LoginPageComponent {
-  protected readonly submitted = signal(false);
   protected readonly loginForm;
 
-  protected readonly errorSummary = computed(() => {
-    if (!this.submitted()) {
-      return [] as string[];
+  /** Snapshot taken on submit (form controls are not signals, so a computed would go stale). */
+  protected readonly errorSummary = signal<FieldIssue[]>([]);
+
+  private readonly errorSummaryRef = viewChild<ElementRef<HTMLElement>>('errorSummaryBox');
+
+  private collectIssues(): FieldIssue[] {
+    const issues: FieldIssue[] = [];
+    const emailError = this.getEmailError();
+    const passwordError = this.getPasswordError();
+
+    if (emailError) {
+      issues.push({ fieldId: 'email', message: emailError });
+    }
+    if (passwordError) {
+      issues.push({ fieldId: 'password', message: passwordError });
     }
 
-    const messages: string[] = [];
-
-    if (this.hasControlError('email', 'required')) {
-      messages.push('Email is required.');
-    } else if (this.hasControlError('email', 'email')) {
-      messages.push('Email must be in a valid format.');
-    }
-
-    if (this.hasControlError('password', 'required')) {
-      messages.push('Password is required.');
-    } else if (this.hasControlError('password', 'minlength')) {
-      messages.push('Password must be at least 8 characters.');
-    }
-
-    return messages;
-  });
+    return issues;
+  }
 
   constructor(private readonly formBuilder: FormBuilder) {
     this.loginForm = this.formBuilder.nonNullable.group({
@@ -44,15 +46,22 @@ export class LoginPageComponent {
   }
 
   protected submit(): void {
-    this.submitted.set(true);
+    this.loginForm.markAllAsTouched();
+    this.errorSummary.set(this.collectIssues());
 
     if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched();
+      setTimeout(() => this.errorSummaryRef()?.nativeElement.focus());
       return;
     }
 
     // Replace with API integration once backend auth is available.
     console.log('Login payload', this.loginForm.getRawValue());
+  }
+
+  protected focusField(event: Event, fieldId: string): void {
+    // Handled in script because <base href="/"> would turn "#id" into a full page reload.
+    event.preventDefault();
+    document.getElementById(fieldId)?.focus();
   }
 
   protected hasControlError(controlName: 'email' | 'password', errorName: string): boolean {
@@ -62,11 +71,11 @@ export class LoginPageComponent {
 
   protected getEmailError(): string | null {
     if (this.hasControlError('email', 'required')) {
-      return 'Email is required.';
+      return 'Enter your email address.';
     }
 
     if (this.hasControlError('email', 'email')) {
-      return 'Enter a valid email address.';
+      return 'Enter an email address in the correct format, like name@example.com.';
     }
 
     return null;
@@ -74,7 +83,7 @@ export class LoginPageComponent {
 
   protected getPasswordError(): string | null {
     if (this.hasControlError('password', 'required')) {
-      return 'Password is required.';
+      return 'Enter your password.';
     }
 
     if (this.hasControlError('password', 'minlength')) {

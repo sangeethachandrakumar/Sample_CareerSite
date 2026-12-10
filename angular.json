@@ -35,8 +35,8 @@
               }
             ],
             "styles": [
-              "src/styles.scss",
-              "node_modules/@uswds/uswds/dist/css/uswds.min.css"
+              "node_modules/@uswds/uswds/dist/css/uswds.min.css",
+              "src/styles.scss"
             ],
             "scripts": []
           },
@@ -95,8 +95,8 @@
               }
             ],
             "styles": [
-              "src/styles.scss",
-              "node_modules/@uswds/uswds/dist/css/uswds.min.css"
+              "node_modules/@uswds/uswds/dist/css/uswds.min.css",
+              "src/styles.scss"
             ],
             "scripts": []
           }

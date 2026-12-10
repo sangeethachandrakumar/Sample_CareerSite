@@ -1,4 +1,4 @@
-<main id="main-content" class="jobs-page" role="main">
+<main id="main-content" class="jobs-page" role="main" tabindex="-1">
   <section class="grid-container" aria-labelledby="jobs-title">
     <header class="jobs-page__header">
       <p class="usa-tag">Open Positions</p>
@@ -72,14 +72,16 @@
             </dl>
           </div>
           <div class="usa-card__footer">
-            <a class="usa-button" routerLink="/register" [attr.aria-label]="'Apply for ' + job.title">Apply now</a>
+            <!-- Visible text starts the accessible name (2.5.3); the hidden suffix makes it unique (2.4.9). -->
+            <a class="usa-button" routerLink="/register">Apply now<span class="usa-sr-only"> for {{ job.title }}</span></a>
           </div>
         </article>
       </li>
     </ul>
 
     <ng-template #emptyState>
-      <section class="usa-alert usa-alert--info" aria-live="polite">
+      <!-- No aria-live here: the results count above already announces "0 role(s) found". -->
+      <section class="usa-alert usa-alert--info">
         <div class="usa-alert__body">
           <h2 class="usa-alert__heading">No roles match your filters</h2>
           <p class="usa-alert__text">Try a broader keyword or choose “All roles.”</p>

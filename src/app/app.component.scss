@@ -27,12 +27,26 @@
 
 .site-nav {
 	display: flex;
-	gap: 1rem;
+	flex-wrap: wrap;
+	gap: 0.5rem;
 
 	&__link {
 		color: #ffffff;
 		font-weight: 600;
 		text-decoration: none;
+
+		// 2.5.5 Target Size (Enhanced): at least 44 x 44 CSS px.
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.75rem;
+		min-width: 2.75rem;
+		padding: 0 0.5rem;
+
+		&:hover {
+			color: #ffffff;
+			text-decoration: underline;
+		}
 	}
 }
 
