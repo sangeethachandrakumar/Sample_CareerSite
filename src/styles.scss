@@ -23,8 +23,12 @@ $aaa-error: #8b0a03; // 9.80:1 (USWDS error #b50909 is 6.98:1)
 $aaa-target: 2.75rem;
 
 .usa-button {
-	background-color: $aaa-primary;
 	min-height: $aaa-target;
+}
+
+// Only the filled (default) button gets the darker blue; unstyled and outline keep their own skin.
+.usa-button:not(.usa-button--unstyled):not(.usa-button--outline) {
+	background-color: $aaa-primary;
 
 	&:hover,
 	&:active {
@@ -68,6 +72,35 @@ $aaa-target: 2.75rem;
 
 .usa-tag {
 	background-color: $aaa-muted;
+	// Tags here are <p> elements; keep them sized to their text, not stretched as a bar.
+	display: inline-block;
+	width: auto;
+	padding: 0.25rem 0.5rem;
+	margin-bottom: 0.5rem;
+	letter-spacing: 0.04em;
+}
+
+// USWDS caps .usa-form at 20rem, which squeezes the cards and breaks the Jobs filter grid.
+// Let the forms fill their containers; text inputs keep a readable max width.
+.usa-form {
+	max-width: none;
+}
+
+.jobs-page__filters .usa-input,
+.jobs-page__filters .usa-select {
+	max-width: none;
+}
+
+// USWDS styles every [type=search] for its search bar (input flush against a button): no right
+// border, float:left, no margin. Restore normal field styling for standalone search inputs.
+.usa-input[type='search'] {
+	border-right: 1px solid #565c65;
+	border-radius: 0;
+	float: none;
+	font-size: 1.06rem;
+	height: $aaa-target;
+	margin-top: 0.5rem;
+	padding: 0.5rem;
 }
 
 .usa-hint {

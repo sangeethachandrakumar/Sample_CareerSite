@@ -12,6 +12,16 @@
     border-radius: 0.25rem;
     padding: 1rem;
     margin-bottom: 1rem;
+
+    // USWDS labels carry a 1.5rem top margin meant for stacked fields; here they open the box.
+    .usa-label {
+      margin-top: 0;
+    }
+
+    // Stacked on small screens: space the second field from the first.
+    .grid-row > * + * .usa-label {
+      margin-top: 1rem;
+    }
   }
 
   &__results {

@@ -8,30 +8,53 @@
 	color: #ffffff;
 	padding: 1rem 0;
 
+	// Brand on the left, nav on the right; nav drops below the brand on narrow screens.
+	&__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 2rem;
+	}
+
 	&__brand {
 		display: flex;
 		flex-direction: column;
-		gap: 0.2rem;
+		gap: 0.125rem;
 	}
 
 	&__title,
 	&__subtitle {
-		color: inherit;
 		margin: 0;
+		max-width: none;
 	}
 
 	&__title {
+		color: #ffffff;
+		font-family: 'Merriweather Web', Georgia, Cambria, 'Times New Roman', Times, serif;
+		font-size: 1.5rem;
 		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	&__subtitle {
+		color: #dfe1e2; // 10.4:1 on #112f4e
+		font-size: 0.95rem;
+		letter-spacing: 0.01em;
 	}
 }
 
 .site-nav {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5rem;
+	gap: 0.25rem;
 
 	&__link {
+		// Override the USWDS button skin: these are plain nav links on a dark header.
+		background-color: transparent;
+		border-radius: 0.25rem;
 		color: #ffffff;
+		font-size: 1rem;
 		font-weight: 600;
 		text-decoration: none;
 
@@ -41,16 +64,24 @@
 		justify-content: center;
 		min-height: 2.75rem;
 		min-width: 2.75rem;
-		padding: 0 0.5rem;
+		padding: 0 0.75rem;
 
 		&:hover {
+			background-color: rgb(255 255 255 / 10%);
 			color: #ffffff;
 			text-decoration: underline;
+			text-underline-offset: 0.2rem;
+		}
+
+		&:visited {
+			color: #ffffff;
 		}
 	}
 }
 
+// Current page: underline plus a gold bar, so it is not shown by colour alone.
 .is-active {
+	box-shadow: inset 0 -3px 0 #fdb81e;
 	text-decoration: underline;
 	text-underline-offset: 0.2rem;
 }
